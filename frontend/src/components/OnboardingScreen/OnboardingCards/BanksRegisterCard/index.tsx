@@ -15,10 +15,13 @@ import {useToast} from "../../../../hooks/useToast";
 import {ToastVariant} from "../../../common/Toast/Toast";
 import {CurrencyInputField} from "../../../common/InputFields/CurrencyInputField";
 import {Currency} from "../../../../models/Currency";
-import {PiTrashLight} from "react-icons/pi";
+import {PiPlusCircleLight, PiTrashLight} from "react-icons/pi";
 import {motion} from "framer-motion";
+import {OnboardingCardsProps} from '../OnboardingCardsProps'
+import {WizardButtonsComponent} from "../Shared/WizardButtonsComponent";
+import {OnboardingStage} from "../../../LoginScreen/LoginCard/OnboardingStage";
 
-export function BanksRegisterCard()
+export function BanksRegisterCard( { setOnboardingStageCallback }: OnboardingCardsProps )
 {
     const { t } = useTranslation( "onboarding" );
     
@@ -72,7 +75,7 @@ export function BanksRegisterCard()
         
         if ( hasEmptyBank )
         {
-            addToast( t( "fill_in_all_fields_to_add_a_new_one" ), ToastVariant.INFO ); 
+            addToast( t( "fill_in_all_fields_to_add_a_new_bank" ), ToastVariant.INFO ); 
             return;
         }
         
@@ -119,6 +122,11 @@ export function BanksRegisterCard()
         setBankInputs( prevBanks => prevBanks.filter( bank => bank.uuid !== uuid ) );
     }
     
+    function saveBanksOnDatabase(): void
+    {
+        // TODO.
+    }
+    
     return(
         <div className={ shared.container }>
             
@@ -132,11 +140,14 @@ export function BanksRegisterCard()
             <FieldInformation title={ t( "register_your_banks_and_balances" ) }
                               subtitle={ t( "add_your_bank_accounts_and_their_current_balances" ) + ". " + t( "you_can_skip_this_step_and_add_them_later" ) } />
             <div className={ styles.input_list_container }>
-                { bankInputs.map( line => (
+                { bankInputs.map( ( line, index, array ) => (
                     <motion.div layout transition={ { duration: 0.4, ease: "easeInOut" } }  key={ line.uuid } className={ styles.input_fields_container }>
+                        <PiPlusCircleLight className={ index === array.length - 1 ? styles.add_bank_icon_visible : styles.add_bank_icon_hidden } 
+                                           size={ 24 }
+                                           onClick={ () => addBankLine() } />
                         <TextInputField className={ styles.bank_name_input_field } 
                                         type={ "text" } 
-                                        floatingLabel={ t( "bank_name" ) } 
+                                        floatingLabel={ t( "bank_name" ) }
                                         onTextChange={ ( text: string ) => updateBankName( text, line.uuid ) } />
                         <CurrencyInputField floatingLabel={ t( "balance" ) } 
                                             onValueChangeCallback={ ( cents: number ) => updateBalance( cents, line.uuid ) } 
@@ -146,11 +157,9 @@ export function BanksRegisterCard()
                     </motion.div>
                 ) ) }
             </div>
-            <Button label={ t( "add_bank" ) } 
-                    variant={ ButtonVariants.TERTIARY } 
-                    icon={ <GoPlus color={ "var( --white )" } /> } 
-                    onClickButton={ () => addBankLine() } 
-                    width={ "25%" } />
+            <WizardButtonsComponent className={ styles.wizard_buttons_component }
+                                    onPerformPreviousCallback={ () => setOnboardingStageCallback( OnboardingStage.NOT_STARTED ) }
+                                    onPerformNextCallback={ () => setOnboardingStageCallback( OnboardingStage.BANKS_SELECTED ) } />
         </div>
     );
 }

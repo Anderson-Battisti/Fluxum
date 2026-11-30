@@ -66,3 +66,20 @@
     color: var( --white );
     font-size: 15px;
 }
+
+.button_quartenary
+{
+    background-color: transparent;
+    border: 1px solid var( --primary-dark );
+}
+
+.button_quartenary:hover
+{
+    background-color: var( --primary-50 );
+}
+
+.button_quartenary span
+{
+    color: var( --primary-dark );
+    font-size: 15px;
+}

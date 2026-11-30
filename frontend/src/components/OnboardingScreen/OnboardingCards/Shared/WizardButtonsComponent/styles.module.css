@@ -1,0 +1,6 @@
+.buttons_container
+{
+    display: flex;
+    justify-content: space-between;
+    padding-top: 36px;
+}

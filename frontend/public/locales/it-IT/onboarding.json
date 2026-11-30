@@ -15,5 +15,5 @@
     "balance": "Saldo",
     "add_bank": "Aggiungi banca",
     "you_have_reached_the_maximum_number_of_banks": "Hai raggiunto il numero massimo di banche",
-    "fill_in_all_fields_to_add_a_new_one": "Compila tutti i campi per aggiungerne una nuova"
+    "fill_in_all_fields_to_add_a_new_bank": "Compila tutti i campi per aggiungerne una nuova banca"
 }

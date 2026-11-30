@@ -51,8 +51,8 @@ export function OnboardingScreen()
         <div className={ styles.container }>
             { loading && <LoadingSpinner /> }
             { error && <ErrorModal /> }
-            { onboardingStage != null && +onboardingStage === OnboardingStage.NOT_STARTED && <CurrencySelectorCard onNextButtonCallback={ setOnboardingStage } /> }
-            { onboardingStage != null && +onboardingStage === OnboardingStage.CURRENCY_SELECTED && <BanksRegisterCard /> }
+            { onboardingStage != null && +onboardingStage === OnboardingStage.NOT_STARTED && <CurrencySelectorCard setOnboardingStageCallback={ setOnboardingStage } /> }
+            { onboardingStage != null && +onboardingStage === OnboardingStage.CURRENCY_SELECTED && <BanksRegisterCard setOnboardingStageCallback={ setOnboardingStage } /> }
             {/*{ +onboardingStage === OnboardingStage.BANKS_SELECTED && //todo }*/}
         </div>
     )

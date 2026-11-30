@@ -12,13 +12,9 @@ import {ErrorModal} from "../../../common/ErrorModal";
 import {Button} from "../../../common/Button";
 import {ButtonVariants} from "../../../common/Button/ButtonVariants";
 import {OnboardingStage} from "../../../LoginScreen/LoginCard/OnboardingStage";
+import {OnboardingCardsProps} from "../OnboardingCardsProps";
 
-interface CurrencySelectorCardProps
-{
-    onNextButtonCallback: ( number: number ) => void;
-}
-
-export function CurrencySelectorCard( { onNextButtonCallback }: CurrencySelectorCardProps )
+export function CurrencySelectorCard( { setOnboardingStageCallback }: OnboardingCardsProps )
 {
     const { t } = useTranslation( [ "common", "onboarding" ] );
     
@@ -48,7 +44,7 @@ export function CurrencySelectorCard( { onNextButtonCallback }: CurrencySelector
         } )
         .then( () => 
         {
-            onNextButtonCallback( OnboardingStage.CURRENCY_SELECTED );
+            setOnboardingStageCallback( OnboardingStage.CURRENCY_SELECTED );
         } )
         .catch( () => setError( true ) )
         .finally( () => setLoading( false ) )
