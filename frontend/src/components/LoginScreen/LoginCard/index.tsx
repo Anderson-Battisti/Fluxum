@@ -234,19 +234,19 @@ export function LoginCard()
             
             <LoginCardHeader />
             
-            { <TextInputField type={ "email" } placeholder={ "Email" } floatingLabel={ "Email" } onTextChange={ setEmail } /> }
+            { <TextInputField type={ "email" } placeholder={ "Email" } floatingLabel={ "Email" } onTextChange={ setEmail } limit={ 254 } /> }
             
             { mode !== CardModes.VERIFYING_MODE && 
-                <TextInputField type={ "password" } placeholder={ t( "password" ) } floatingLabel={ t( "password" ) } onTextChange={ setPassword } /> }
+                <TextInputField type={ "password" } placeholder={ t( "password" ) } floatingLabel={ t( "password" ) } onTextChange={ setPassword } limit={ 255 } /> }
             
             { mode === CardModes.SIGN_UP_MODE && 
-                <TextInputField type={ "password" } floatingLabel={ t( "login-screen:confirm_password" ) } animatedField={ true } onTextChange={ setConfirmationPassword } /> }
+                <TextInputField type={ "password" } floatingLabel={ t( "login-screen:confirm_password" ) } animatedField={ true } onTextChange={ setConfirmationPassword } limit={ 255 } /> }
             
             { mode === CardModes.SIGN_UP_MODE && 
-                <TextInputField type={ "text" } floatingLabel={ "Nome Completo" } onTextChange={ setUserCompleteName } animatedField={ true } /> }
+                <TextInputField type={ "text" } floatingLabel={ "Nome Completo" } onTextChange={ setUserCompleteName } animatedField={ true } limit={ 100 } /> }
             
             { mode === CardModes.VERIFYING_MODE && 
-                <TextInputField type={ "text" } floatingLabel={ t( "login-screen:verification-code" ) } onTextChange={ setCode } /> }
+                <TextInputField type={ "text" } floatingLabel={ t( "login-screen:verification-code" ) } onTextChange={ setCode } limit={ 6 } /> }
             
             <Button label={ mainButtonLabel } variant={ ButtonVariants.PRIMARY } onClickButton={ handleMainButtonClick } />
             

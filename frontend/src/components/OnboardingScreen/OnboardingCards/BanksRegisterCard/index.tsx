@@ -160,7 +160,8 @@ export function BanksRegisterCard( { setOnboardingStageCallback }: OnboardingCar
                         <TextInputField className={ styles.bank_name_input_field } 
                                         type={ "text" } 
                                         floatingLabel={ t( "bank_name" ) }
-                                        onTextChange={ ( text: string ) => updateBankName( text, line.uuid ) } />
+                                        onTextChange={ ( text: string ) => updateBankName( text, line.uuid ) }
+                                        limit={ 100 }/>
                         <CurrencyInputField floatingLabel={ t( "balance" ) } 
                                             onValueChangeCallback={ ( cents: number ) => updateBalance( cents, line.uuid ) } 
                                             codeISO={ codeISO } 
