@@ -15,5 +15,7 @@
     "balance": "Balance",
     "add_bank": "Add Bank",
     "you_have_reached_the_maximum_number_of_banks": "You have reached the maximum number of banks",
-    "fill_in_all_fields_to_add_a_new_bank": "Fill in all fields to add a new bank"
+    "fill_in_all_fields_to_add_a_new_bank": "Fill in all fields to add a new bank",
+    "there_are_duplicate_bank_names": "There are duplicate bank names",
+    "review_the_list_and_try_again": "Review the list and try again"
 }

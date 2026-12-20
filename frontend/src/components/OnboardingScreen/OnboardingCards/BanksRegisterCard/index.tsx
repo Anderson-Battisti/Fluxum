@@ -61,7 +61,6 @@ export function BanksRegisterCard( { setOnboardingStageCallback }: OnboardingCar
     function addBankLine(): void
     {
         const banksLimit: number = 10;
-        
         const hasEmptyBank = bankInputs.some( bankInput => bankInput.bankName.trim().length === 0 );
         
         if ( bankInputs.length >= banksLimit )
@@ -97,9 +96,7 @@ export function BanksRegisterCard( { setOnboardingStageCallback }: OnboardingCar
         setUuidToBalanceMap( prevState =>
         {
             const updated: Map<string, number> = new Map<string, number>( prevState );
-            
             updated.set( uuid, cents );
-            
             return updated;
         } );
         
@@ -117,6 +114,24 @@ export function BanksRegisterCard( { setOnboardingStageCallback }: OnboardingCar
     function handleBankRemoval( uuid: string )
     {
         setBankInputs( prevBanks => prevBanks.filter( bank => bank.uuid !== uuid ) );
+    }
+    
+    function onPerformNext(): void
+    {
+        if ( hasRepeatedBanks() )
+        {
+            addToast( t( "there_are_duplicate_bank_names" ) + ". " + t( "review_the_list_and_try_again" ), ToastVariant.WARNING );
+            return;
+        }
+        
+        saveBanksOnDatabase();
+        setOnboardingStageCallback( OnboardingStage.BANKS_SELECTED );
+    }
+    
+    function hasRepeatedBanks(): boolean
+    {
+        const bankNames = bankInputs.map( ( bank ) => bank.bankName.trim().toLowerCase() );
+        return new Set( bankNames ).size !== bankInputs.length;
     }
     
     function saveBanksOnDatabase(): void
@@ -156,7 +171,7 @@ export function BanksRegisterCard( { setOnboardingStageCallback }: OnboardingCar
             </div>
             <WizardButtonsComponent className={ styles.wizard_buttons_component }
                                     onPerformPreviousCallback={ () => setOnboardingStageCallback( OnboardingStage.NOT_STARTED ) }
-                                    onPerformNextCallback={ () => setOnboardingStageCallback( OnboardingStage.BANKS_SELECTED ) } />
+                                    onPerformNextCallback={ () => onPerformNext() } />
         </div>
     );
 }
