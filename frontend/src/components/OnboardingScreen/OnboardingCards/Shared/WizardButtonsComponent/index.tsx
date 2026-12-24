@@ -1,6 +1,7 @@
 import styles from './styles.module.css';
 import {Button} from "../../../../common/Button";
 import {ButtonVariants} from "../../../../common/Button/ButtonVariants";
+import {useTranslation} from "react-i18next";
 
 interface WizardButtonsComponentProps
 {
@@ -9,12 +10,14 @@ interface WizardButtonsComponentProps
     onPerformNextCallback?: () => void;
 }
 
+const { t } = useTranslation( "onboarding" );
+
 export function WizardButtonsComponent( { className = "", onPerformPreviousCallback, onPerformNextCallback }: WizardButtonsComponentProps )
 {
     return(
-        <div className={ `${styles.buttons_container} ${className}` }>
-            { onPerformPreviousCallback && <Button label={ "Voltar" } variant={ ButtonVariants.QUARTENARY } width={ "80px" } onClickButton={ onPerformPreviousCallback } /> }
-            { onPerformNextCallback && <Button label={ "Avançar" } variant={ ButtonVariants.PRIMARY } width={ "80px" } onClickButton={ onPerformNextCallback } /> /* margin left auto !!!!!!!!!!*/ }
+        <div className={ `${styles.buttons_container} ${className} ${ onPerformPreviousCallback ? styles.both_buttons : styles.only_next_button }` }>
+            { onPerformPreviousCallback && <Button label={ t( "back" ) } variant={ ButtonVariants.QUARTENARY } width={ "80px" } onClickButton={ onPerformPreviousCallback } /> }
+            { onPerformNextCallback && <Button label={ t( "next" ) } variant={ ButtonVariants.PRIMARY } width={ "80px" } onClickButton={ onPerformNextCallback } /> }
         </div>
     );
 }

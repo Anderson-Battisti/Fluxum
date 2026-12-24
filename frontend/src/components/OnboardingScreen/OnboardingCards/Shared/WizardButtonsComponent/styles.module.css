@@ -1,6 +1,15 @@
 .buttons_container
 {
     display: flex;
-    justify-content: space-between;
     padding-top: 36px;
+}
+
+.both_buttons
+{
+    justify-content: space-between;
+}
+
+.only_next_button
+{
+    justify-content: end;
 }

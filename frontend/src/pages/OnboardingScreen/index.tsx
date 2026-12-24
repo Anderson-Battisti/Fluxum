@@ -52,7 +52,7 @@ export function OnboardingScreen()
             { loading && <LoadingSpinner /> }
             { error && <ErrorModal /> }
             { onboardingStage != null && +onboardingStage === OnboardingStage.NOT_STARTED && <CurrencySelectorCard setOnboardingStageCallback={ setOnboardingStage } /> }
-            { onboardingStage != null && +onboardingStage === OnboardingStage.CURRENCY_SELECTED && <BanksRegisterCard setOnboardingStageCallback={ setOnboardingStage } /> }
+            { onboardingStage != null && +onboardingStage === OnboardingStage.CURRENCY_SELECTED && <BanksRegisterCard setOnboardingStageCallback={ setOnboardingStage } setErrorCallback={ setError } /> }
             {/*{ +onboardingStage === OnboardingStage.BANKS_SELECTED && //todo }*/}
         </div>
     )

@@ -13,6 +13,7 @@ import {Button} from "../../../common/Button";
 import {ButtonVariants} from "../../../common/Button/ButtonVariants";
 import {OnboardingStage} from "../../../LoginScreen/LoginCard/OnboardingStage";
 import {OnboardingCardsProps} from "../OnboardingCardsProps";
+import {WizardButtonsComponent} from "../Shared/WizardButtonsComponent";
 
 export function CurrencySelectorCard( { setOnboardingStageCallback }: OnboardingCardsProps )
 {
@@ -38,7 +39,6 @@ export function CurrencySelectorCard( { setOnboardingStageCallback }: Onboarding
         {
             if ( !response.ok )
             {
-                console.log( "Error: ", response )
                 throw new Error( `HTTP ${ response.status }` );
             }
         } )
@@ -110,9 +110,7 @@ export function CurrencySelectorCard( { setOnboardingStageCallback }: Onboarding
                                 getKey={ item => item.getCodeISO() }
                                 renderOption={ item => <CurrencyOptionContent currency={ item } /> }
                                 onSelect={ selectedCurrency => setSelectedCurrency( selectedCurrency ) }/>
-            <div className={ shared.button_container }>
-                <Button label={ t( "onboarding:next" ) } variant={ ButtonVariants.TERTIARY } onClickButton={ () => performNext() } width={ "80px" } />
-            </div>
+            <WizardButtonsComponent onPerformNextCallback={ () => performNext() } />
         </div>
     );
     

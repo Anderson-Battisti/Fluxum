@@ -18,13 +18,13 @@ import {OnboardingCardsProps} from '../OnboardingCardsProps'
 import {WizardButtonsComponent} from "../Shared/WizardButtonsComponent";
 import {OnboardingStage} from "../../../LoginScreen/LoginCard/OnboardingStage";
 
-export function BanksRegisterCard( { setOnboardingStageCallback }: OnboardingCardsProps )
+export function BanksRegisterCard( { setOnboardingStageCallback, setErrorCallback }: OnboardingCardsProps )
 {
     const { t } = useTranslation( "onboarding" );
     
     const { addToast }: ToastContextValue = useToast();
     
-    const bankInputLine = () => ( { uuid: crypto.randomUUID(), bankName: "", bankBalance: 0 } );
+    const bankInputLine = () => ( { uuid: crypto.randomUUID(), bankName: "", balanceInCents: 0 } );
     
     const [ bankInputs, setBankInputs ] = useState( [ bankInputLine() ] );
     const [ codeISO, setCodeISO ] = useState<string>( Currency.BRL.getCodeISO() );
@@ -61,7 +61,6 @@ export function BanksRegisterCard( { setOnboardingStageCallback }: OnboardingCar
     function addBankLine(): void
     {
         const banksLimit: number = 10;
-        const hasEmptyBank = bankInputs.some( bankInput => bankInput.bankName.trim().length === 0 );
         
         if ( bankInputs.length >= banksLimit )
         {
@@ -69,7 +68,7 @@ export function BanksRegisterCard( { setOnboardingStageCallback }: OnboardingCar
             return;
         }
         
-        if ( hasEmptyBank )
+        if ( hasEmptyBank() )
         {
             addToast( t( "fill_in_all_fields_to_add_a_new_bank" ), ToastVariant.INFO ); 
             return;
@@ -104,7 +103,7 @@ export function BanksRegisterCard( { setOnboardingStageCallback }: OnboardingCar
         {
             if ( bank.uuid === uuid )
             {
-                return { ...bank, bankBalance: cents };
+                return { ...bank, balanceInCents: cents };
             }
             
             return bank;
@@ -120,11 +119,18 @@ export function BanksRegisterCard( { setOnboardingStageCallback }: OnboardingCar
     {
         if ( hasRepeatedBanks() )
         {
-            addToast( t( "there_are_duplicate_bank_names" ) + ". " + t( "review_the_list_and_try_again" ), ToastVariant.WARNING );
+            addToast( t( "there_are_duplicate_bank_names" ) + ". " + t( "review_the_list_and_try_again" ), ToastVariant.INFO );
+            return;
+        }
+        
+        if ( hasEmptyBank() )
+        {
+            addToast( t( "there_are_banks_with_missing_names_in_the_list" ) + ". " + t( "review_the_list_and_try_again" ), ToastVariant.INFO );
             return;
         }
         
         saveBanksOnDatabase();
+        
         setOnboardingStageCallback( OnboardingStage.BANKS_SELECTED );
     }
     
@@ -134,9 +140,33 @@ export function BanksRegisterCard( { setOnboardingStageCallback }: OnboardingCar
         return new Set( bankNames ).size !== bankInputs.length;
     }
     
-    function saveBanksOnDatabase(): void
+    function hasEmptyBank(): boolean
     {
-        // TODO.
+        return bankInputs.some( bankInput => bankInput.bankName.trim().length === 0 );
+    }
+    
+    async function saveBanksOnDatabase()
+    {
+        const response: Response = await fetch( `${import.meta.env.VITE_API_URL}/bank/add-banks`,
+                                                 {
+                                                     method: "POST",
+                                                     headers: { "Content-Type": "application/json" },
+                                                     credentials: "include",
+                                                     body: JSON.stringify( bankInputs )
+                                                 });
+        
+        if ( !response.ok )
+        {
+            if ( setErrorCallback )
+            {
+                setErrorCallback( true );
+            }
+        }
+        
+        else
+        {
+            // TODO perform next onboarding stage
+        }
     }
     
     return(
@@ -170,8 +200,7 @@ export function BanksRegisterCard( { setOnboardingStageCallback }: OnboardingCar
                     </motion.div>
                 ) ) }
             </div>
-            <WizardButtonsComponent className={ styles.wizard_buttons_component }
-                                    onPerformPreviousCallback={ () => setOnboardingStageCallback( OnboardingStage.NOT_STARTED ) }
+            <WizardButtonsComponent onPerformPreviousCallback={ () => setOnboardingStageCallback( OnboardingStage.NOT_STARTED ) }
                                     onPerformNextCallback={ () => onPerformNext() } />
         </div>
     );

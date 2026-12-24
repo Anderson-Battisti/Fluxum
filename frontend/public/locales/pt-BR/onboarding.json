@@ -17,5 +17,7 @@
     "you_have_reached_the_maximum_number_of_banks": "Você atingiu o limite máximo de bancos",
     "fill_in_all_fields_to_add_a_new_bank": "Preencha todos os campos para adicionar um novo banco",
     "there_are_duplicate_bank_names": "Há nomes de bancos repetidos",
-    "review_the_list_and_try_again": "Revise a lista e tente novamente"
+    "review_the_list_and_try_again": "Revise a lista e tente novamente",
+    "there_are_banks_with_missing_names_in_the_list": "Há bancos sem nome informado na lista",
+    "back": "Voltar"
 }

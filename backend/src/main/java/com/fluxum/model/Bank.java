@@ -47,4 +47,9 @@ public class Bank
     
     @Column( insertable = false, updatable = false )
     private LocalDateTime updatedAt;
+    
+    public void setUserId( Long userId )
+    {
+        this.userId = userId;
+    }
 }

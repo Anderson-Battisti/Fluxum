@@ -17,5 +17,7 @@
     "you_have_reached_the_maximum_number_of_banks": "Hai raggiunto il numero massimo di banche",
     "fill_in_all_fields_to_add_a_new_bank": "Compila tutti i campi per aggiungerne una nuova banca",
     "there_are_duplicate_bank_names": "Sono presenti nomi di banche duplicati",
-    "review_the_list_and_try_again": "Controlla l'elenco e riprova"
+    "review_the_list_and_try_again": "Controlla l'elenco e riprova",
+    "there_are_banks_with_missing_names_in_the_list": "Sono presenti banche senza nome nell'elenco",
+    "back": "Indietro"
 }

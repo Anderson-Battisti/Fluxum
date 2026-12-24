@@ -105,8 +105,6 @@ export function LoginCard()
                                                             credentials: "include"
                                                         } );
                 
-                console.log( response );
-                
                 if ( response.status === HttpStatus.UNAUTHORIZED )
                 {
                     addToast( t( "login-screen:failed_to_log_in_invalid_credentials" ), ToastVariant.WARNING ); return;
