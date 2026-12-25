@@ -10,10 +10,10 @@ interface WizardButtonsComponentProps
     onPerformNextCallback?: () => void;
 }
 
-const { t } = useTranslation( "onboarding" );
-
 export function WizardButtonsComponent( { className = "", onPerformPreviousCallback, onPerformNextCallback }: WizardButtonsComponentProps )
 {
+    const { t } = useTranslation( "onboarding" );
+    
     return(
         <div className={ `${styles.buttons_container} ${className} ${ onPerformPreviousCallback ? styles.both_buttons : styles.only_next_button }` }>
             { onPerformPreviousCallback && <Button label={ t( "back" ) } variant={ ButtonVariants.QUARTENARY } width={ "80px" } onClickButton={ onPerformPreviousCallback } /> }
