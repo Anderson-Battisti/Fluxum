@@ -1,0 +1,58 @@
+# ============================================================
+# Fluxum - local configuration (example file)
+#
+# How to use:
+#   1. Copy this file to application-local.properties
+#   2. Replace all between < > (without the < >)
+#   3. NEVER make a commit of application-local.properties since it contains secrets and keys
+#
+
+# ============================================================
+
+
+# ---------------- JWT (login) ----------------
+
+# Secret used to sign and validate the tokens. You generate by your own, one different for each environment. Using PowerShell:
+#   $b = New-Object byte[] 64
+#   [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
+#   [Convert]::ToBase64String($b)
+fluxum.jwt.secret=<segredo_gerado>
+
+# Life cycle of access token, in milliseconds.
+# 900000 = 15 minutes | 3600000 = 1 hour
+fluxum.jwt.access-token-expiration-ms=3600000
+
+# Life cycle of access token, in milliseconds.
+# Must be a way bigger than the access token one. 604800000 = 7 days
+fluxum.jwt.refresh-token-expiration-ms=604800000
+
+
+# ---------------- Database (MySQL) ----------------
+
+# The database must exist before the backend start.
+spring.datasource.url=jdbc:mysql://localhost:3306/fluxum
+spring.datasource.username=<mysql_user>
+spring.datasource.password=<mysql_password>
+
+# validate: Hibernate only checks if the tables match the entities,
+# It doesn't create or change nothing.
+spring.jpa.hibernate.ddl-auto=validate
+
+
+# ---------------- E-mail (Brevo SMTP) ----------------
+
+spring.mail.host=smtp-relay.brevo.com
+spring.mail.port=587
+
+# Brevo panel > SMTP & API > SMTP: field "Login"
+spring.mail.username=<login_smtp>@smtp-brevo.com
+
+# SMTP Key (starts with xsmtpsib-). Is not the account password
+# or the API key (xkeysib-). Just appears complete when just created.
+spring.mail.password=<chave_smtp>
+
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+
+# E-mails sender. Must be verified in Brevo.
+fromemail=<verified_sender@gmail.com>

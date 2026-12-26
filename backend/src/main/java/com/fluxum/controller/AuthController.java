@@ -76,16 +76,6 @@ public class AuthController
         }
     }
     
-    @PostMapping( "/register" )
-    public ResponseEntity<Void> registerUser( @RequestBody UserRegistrationDTO userRegistrationDTO )
-    {
-        //todo
-        
-        userRegistrationDTO.email();
-        
-        return ResponseEntity.ok().build();
-    }
-    
     @PostMapping( "/send-verification-code" )
     public ResponseEntity<?> verificationCode( @RequestBody SendVerificationCodeDTO sendVerificationCodeDTO )
     {
